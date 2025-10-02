@@ -1,9 +1,10 @@
 // src/pages/ArchiveMeetings.jsx
 import { useEffect, useMemo, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import axios from "axios";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "../styles/meetings.css"; // reuse same CSS
+import apiClient from "../config/api";
 
 const api = axios.create({
   baseURL: "https://localhost:7025",
@@ -37,8 +38,8 @@ export default function ArchiveMeetings() {
       setMsg("");
       setPage(1);
       try {
-        const res = await api.get("/api/ArchiveMeetings");
-        const arr = Array.isArray(res.data) ? res.data : [];
+        const res = await apiClient.get("/api/meetings/list/archived");
+        const arr = Array.isArray(res.data.data) ? res.data.data : [];
         const normalized = arr.map((m) => ({
           id: m.Id ?? m.id,
           meetingName: (m.MeetingName ?? m.meetingName ?? "").trim(),
@@ -47,7 +48,11 @@ export default function ArchiveMeetings() {
         }));
         setRawMeetings(normalized);
       } catch (e) {
-        setErr(e.response?.data?.message || e.message || "Failed to load archive meetings");
+        setErr(
+          e.response?.data?.message ||
+            e.message ||
+            "Failed to load archive meetings"
+        );
       } finally {
         setLoading(false);
       }
@@ -98,7 +103,8 @@ export default function ArchiveMeetings() {
 
   const buildPages = () => {
     const maxNumbers = 6;
-    if (totalPages <= maxNumbers) return Array.from({ length: totalPages }, (_, i) => i + 1);
+    if (totalPages <= maxNumbers)
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
     const half = Math.floor(maxNumbers / 2);
     let from = Math.max(1, currentPage - half);
     let to = from + maxNumbers - 1;
@@ -121,7 +127,10 @@ export default function ArchiveMeetings() {
     const ampm = hh >= 12 ? "PM" : "AM";
     hh = hh % 12 || 12;
     const min = String(d.getMinutes()).padStart(2, "0");
-    return `${mm}/${dd}/${d.getFullYear()} ${String(hh).padStart(2, "0")}:${min} ${ampm}`;
+    return `${mm}/${dd}/${d.getFullYear()} ${String(hh).padStart(
+      2,
+      "0"
+    )}:${min} ${ampm}`;
   };
 
   const clearSearch = () => {
@@ -180,7 +189,10 @@ export default function ArchiveMeetings() {
                   role="button"
                 />
               )}
-              <label htmlFor="archiveMeetingSearchInTable" className="floating-hide" />
+              <label
+                htmlFor="archiveMeetingSearchInTable"
+                className="floating-hide"
+              />
             </div>
           </div>
 
@@ -202,7 +214,6 @@ export default function ArchiveMeetings() {
                 <th style={{ width: 260 }}>Meeting name</th>
                 <th style={{ width: 170 }}>Created on</th>
                 <th style={{ width: 170 }}>Created by</th>
-                
               </tr>
             </thead>
             <tbody>
@@ -211,13 +222,20 @@ export default function ArchiveMeetings() {
                   <tr key={m.id}>
                     <td>
                       {/* Server MVC page (as in Razor): */}
-                      <a
+                      <Link
                         className="custom-link"
-                        href={`/MeetingUser/ArchiveAttendeeIndex/${m.id}`}
+                        to={`/archive-attendees/${m.id}`}
                         title="Show Attendee"
                       >
                         {m.meetingName}
-                      </a>
+                      </Link>
+                      {/* <a
+                        className="custom-link"
+                        href={`/archive-attendees/${m.id}`}
+                        title="Show Attendee"
+                      >
+                        {m.meetingName}
+                      </a> */}
                       {/* If you build a React archive-attendees page later:
                           <NavLink to={`/archive/attendees?meetingId=${m.id}`} className="custom-link">
                             {m.meetingName}
@@ -226,7 +244,6 @@ export default function ArchiveMeetings() {
                     </td>
                     <td>{fmtDate(m.createDate)}</td>
                     <td>{m.createdBy}</td>
-                    
                   </tr>
                 ))}
 
@@ -268,22 +285,34 @@ export default function ArchiveMeetings() {
             </div>
 
             <ul className="pagination dt-pagination">
-              <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                <button className="page-link" onClick={() => setPage((p) => Math.max(1, p - 1))}>
+              <li
+                className={`page-item ${currentPage === 1 ? "disabled" : ""}`}
+              >
+                <button
+                  className="page-link"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
                   Previous
                 </button>
               </li>
 
               {/* dynamic page numbers */}
               {pageNums.map((n, i) => (
-                <li key={i} className={`page-item ${n === currentPage ? "active" : ""}`}>
+                <li
+                  key={i}
+                  className={`page-item ${n === currentPage ? "active" : ""}`}
+                >
                   <button className="page-link" onClick={() => setPage(n)}>
                     {n}
                   </button>
                 </li>
               ))}
 
-              <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+              <li
+                className={`page-item ${
+                  currentPage === totalPages ? "disabled" : ""
+                }`}
+              >
                 <button
                   className="page-link"
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}

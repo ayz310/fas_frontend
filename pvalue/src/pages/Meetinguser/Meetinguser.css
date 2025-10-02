@@ -1,0 +1,1177 @@
+.meeting-user-page * {
+  box-sizing: border-box;
+}
+
+.meeting-user-page .attendee-container {
+  padding: 0;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background: #f9fafb;
+  min-height: 100vh;
+}
+
+/* ===========================
+   MEETING HEADER
+   =========================== */
+.meeting-user-page .meeting-header {
+  background: white;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 0;
+}
+
+.meeting-user-page .meeting-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meeting-user-page .meeting-title i {
+  color: #ef4444;
+  font-size: 22px;
+}
+
+/* ===========================
+   TAB HEADER
+   =========================== */
+.meeting-user-page .attendee-header {
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+  padding: 0 20px;
+  margin-bottom: 0;
+}
+
+.meeting-user-page .attendee-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-weight: 600;
+  color: #111827;
+  border-bottom: 3px solid #ef4444;
+  font-size: 15px;
+  margin-bottom: -1px;
+}
+
+.meeting-user-page .attendee-tab i {
+  color: #ef4444;
+  font-size: 16px;
+}
+
+/* ===========================
+   CARD CONTAINER
+   =========================== */
+.meeting-user-page .attendee-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* ===========================
+   FILTERS SECTION
+   =========================== */
+.meeting-user-page .filters-section {
+  padding: 14px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+}
+
+.meeting-user-page .filters-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.meeting-user-page .filters-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.meeting-user-page .filters-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Search Container */
+.meeting-user-page .search-container {
+  position: relative;
+  min-width: 250px;
+  flex: 1;
+  max-width: 350px;
+}
+
+.meeting-user-page .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.meeting-user-page .search-input {
+  width: 100%;
+  padding: 8px 12px 8px 34px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  background: white;
+  transition: all 0.15s;
+}
+
+.meeting-user-page .search-input:focus {
+  outline: none;
+  border-color: #ef4444;
+  box-shadow: 0 0 0 1px #ef4444;
+}
+
+.meeting-user-page .search-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Filter Inputs/Selects */
+.meeting-user-page .filter-select,
+.meeting-user-page .filter-input {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  background: white;
+  min-width: 140px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.meeting-user-page .filter-select:focus,
+.meeting-user-page .filter-input:focus {
+  outline: none;
+  border-color: #ef4444;
+  box-shadow: 0 0 0 1px #ef4444;
+}
+
+.meeting-user-page .filter-select:hover,
+.meeting-user-page .filter-input:hover {
+  border-color: #9ca3af;
+}
+
+/* Extra Filters Row */
+.meeting-user-page .filters-row-extra {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.meeting-user-page .filter-input-small {
+  padding: 7px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  flex: 1;
+  min-width: 120px;
+  max-width: 160px;
+  transition: all 0.15s;
+}
+
+.meeting-user-page .filter-input-small:focus {
+  outline: none;
+  border-color: #ef4444;
+  box-shadow: 0 0 0 1px #ef4444;
+}
+
+/* Buttons */
+.meeting-user-page .btn-clear,
+.meeting-user-page .btn-send-alert,
+.meeting-user-page .btn-add,
+.meeting-user-page .btn-menu {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.meeting-user-page .btn-clear {
+  background: white;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.meeting-user-page .btn-clear:hover {
+  background: #f9fafb;
+}
+
+.meeting-user-page .btn-clear i {
+  font-size: 12px;
+}
+
+.meeting-user-page .btn-send-alert {
+  background: white;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.meeting-user-page .btn-send-alert:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.meeting-user-page .btn-send-alert:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.meeting-user-page .btn-send-alert i {
+  font-size: 12px;
+}
+
+.meeting-user-page .btn-add {
+  background: #ef4444;
+  color: white;
+  border: none;
+}
+
+.meeting-user-page .btn-add:hover {
+  background: #dc2626;
+}
+
+.meeting-user-page .btn-add i {
+  font-size: 12px;
+}
+
+.meeting-user-page .btn-menu {
+  background: white;
+  border: 1px solid #d1d5db;
+  color: #6b7280;
+  padding: 8px 10px;
+}
+
+.meeting-user-page .btn-menu:hover {
+  background: #f9fafb;
+  color: #374151;
+}
+
+.meeting-user-page .column-menu {
+  position: absolute;
+  right: 20px;
+  top: 125px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: 260px;
+  max-height: 450px;
+  overflow: hidden;
+}
+
+.meeting-user-page .menu-header {
+  padding: 12px 14px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 600;
+  font-size: 13px;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meeting-user-page .menu-header i {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.meeting-user-page .menu-content {
+  padding: 6px 0;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.meeting-user-page .menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 13px;
+  color: #374151;
+}
+
+.meeting-user-page .menu-item:hover {
+  background: #f9fafb;
+}
+
+.meeting-user-page .menu-item input[type="checkbox"] {
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+  accent-color: #ef4444;
+}
+
+.meeting-user-page .menu-footer {
+  padding: 10px 14px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.meeting-user-page .btn-reset {
+  width: 100%;
+  padding: 7px 12px;
+  background: #6b7280;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.meeting-user-page .btn-reset:hover {
+  background: #4b5563;
+}
+
+/* ===========================
+   TABLE SECTION
+   =========================== */
+.meeting-user-page .table-container {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.meeting-user-page .table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.meeting-user-page .table-container::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.meeting-user-page .table-container::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.meeting-user-page .table-container::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.meeting-user-page .attendee-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+.meeting-user-page .attendee-table thead {
+  background: #f9fafb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.meeting-user-page .attendee-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.meeting-user-page .table-header {
+  background: #f9fafb;
+}
+
+.meeting-user-page .header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.meeting-user-page .header-text {
+  flex: 1;
+  cursor: pointer;
+}
+
+.meeting-user-page .sort-icon {
+  color: #9ca3af;
+  font-size: 11px;
+  transition: color 0.15s;
+  cursor: pointer;
+}
+
+.meeting-user-page .sort-icon.active {
+  color: #ef4444;
+}
+
+.meeting-user-page .sort-icon:hover {
+  color: #374151;
+}
+
+.meeting-user-page .attendee-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.12s;
+}
+
+.meeting-user-page .attendee-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.meeting-user-page .attendee-table td {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #374151;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Checkbox Column */
+.meeting-user-page .checkbox-col {
+  width: 45px;
+  text-align: center;
+  padding: 10px 12px !important;
+}
+
+.meeting-user-page .table-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #ef4444;
+}
+
+/* ===========================
+   ACTION MENU - CLICK TO OPEN
+   =========================== */
+.meeting-user-page .action-col {
+  text-align: right;
+  padding: 12px 16px !important;
+  position: relative;
+}
+
+.meeting-user-page .action-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.meeting-user-page .action-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #adb5bd;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.meeting-user-page .action-btn:hover {
+  background: #f8f9fa;
+  color: #495057;
+}
+
+/* Action Menu - Hidden by default */
+.meeting-user-page .action-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 180px;
+  z-index: 100;
+  margin-top: 6px;
+  padding: 6px 0;
+  display: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+/* Show menu when open class is added */
+.meeting-user-page .action-menu-open {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.meeting-user-page .action-menu .menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: #495057;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.meeting-user-page .action-menu .menu-item:hover {
+  background: #f8f9fa;
+}
+
+.meeting-user-page .action-menu .menu-item i {
+  width: 15px;
+  font-size: 14px;
+}
+
+.meeting-user-page .action-menu .menu-item.danger {
+  color: #ef4444;
+}
+
+.meeting-user-page .action-menu .menu-item.danger:hover {
+  background: #fff5f5;
+}
+
+/* Status & State Badges */
+.meeting-user-page .status-badge,
+.meeting-user-page .state-badge {
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: capitalize;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.meeting-user-page .status-active,
+.meeting-user-page .status-ontime {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.meeting-user-page .status-inactive {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.meeting-user-page .status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.meeting-user-page .status-confirmed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.meeting-user-page .status-delayed {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.meeting-user-page .state-scheduled {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.meeting-user-page .state-inprogress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.meeting-user-page .state-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.meeting-user-page .state-cancelled {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+/* Loading & Empty States */
+.meeting-user-page .loading-cell,
+.meeting-user-page .empty-cell {
+  padding: 50px 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.meeting-user-page .loading-spinner {
+  width: 100px;
+  height: 100px;
+  border: 3px solid #f3f4f6;
+  border-top: 3px solid #ef4444;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.meeting-user-page .empty-state {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.meeting-user-page .empty-state i {
+  font-size: 42px;
+  color: #e5e7eb;
+  margin-bottom: 14px;
+}
+
+.meeting-user-page .empty-state p {
+  font-size: 16px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.meeting-user-page .empty-state small {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* ===========================
+   PAGINATION SECTION
+   =========================== */
+.meeting-user-page .pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.meeting-user-page .pagination-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.meeting-user-page .page-size-select {
+  padding: 5px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  background: white;
+  transition: all 0.15s;
+}
+
+.meeting-user-page .page-size-select:focus {
+  outline: none;
+  border-color: #ef4444;
+}
+
+.meeting-user-page .page-size-select:hover {
+  border-color: #9ca3af;
+}
+
+.meeting-user-page .pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meeting-user-page .page-btn {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  background: white;
+  color: #374151;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-width: 36px;
+}
+
+.meeting-user-page .page-btn:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.meeting-user-page .page-btn:disabled {
+  background: #f9fafb;
+  color: #d1d5db;
+  cursor: not-allowed;
+  border-color: #e5e7eb;
+}
+
+.meeting-user-page .page-btn.active {
+  background: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+.meeting-user-page .page-dots {
+  padding: 0 6px;
+  color: #9ca3af;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* ===========================
+   MODAL
+   =========================== */
+.meeting-user-page .modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.meeting-user-page .modal-content {
+  background: white;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.meeting-user-page .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.meeting-user-page .modal-header h5 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.meeting-user-page .close-btn {
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+
+.meeting-user-page .close-btn:hover {
+  background: #f9fafb;
+  color: #374151;
+}
+
+.meeting-user-page .modal-body {
+  padding: 20px;
+}
+
+.meeting-user-page .delete-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: #fef2f2;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+}
+
+.meeting-user-page .delete-warning i {
+  color: #ef4444;
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.meeting-user-page .delete-warning p {
+  margin: 0;
+  color: #991b1b;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.meeting-user-page .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.meeting-user-page .btn-cancel,
+.meeting-user-page .btn-delete {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.meeting-user-page .btn-cancel {
+  background: white;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.meeting-user-page .btn-cancel:hover {
+  background: #f9fafb;
+}
+
+.meeting-user-page .btn-delete {
+  background: #ef4444;
+  color: white;
+}
+
+.meeting-user-page .btn-delete:hover {
+  background: #dc2626;
+}
+
+/* ===========================
+   ERROR CONTAINER
+   =========================== */
+.meeting-user-page .error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 20px;
+  text-align: center;
+  background: white;
+  min-height: 400px;
+}
+
+.meeting-user-page .error-container i {
+  font-size: 56px;
+  color: #ef4444;
+  margin-bottom: 18px;
+}
+
+.meeting-user-page .error-container h3 {
+  font-size: 22px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.meeting-user-page .error-container p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 1024px) {
+  .meeting-user-page .filters-row {
+    flex-wrap: wrap;
+  }
+
+  .meeting-user-page .filters-left {
+    width: 100%;
+  }
+
+  .meeting-user-page .search-container {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .meeting-user-page .attendee-container {
+    padding: 0;
+  }
+
+  .meeting-user-page .meeting-header {
+    padding: 14px 16px;
+  }
+
+  .meeting-user-page .meeting-title {
+    font-size: 20px;
+  }
+
+  .meeting-user-page .attendee-header {
+    padding: 0 16px;
+  }
+
+  .meeting-user-page .filters-section {
+    padding: 12px 16px;
+  }
+
+  .meeting-user-page .filters-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meeting-user-page .filters-right {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .meeting-user-page .pagination-container {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+
+  .meeting-user-page .pagination-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .meeting-user-page .attendee-table {
+    min-width: 1100px;
+  }
+
+  .meeting-user-page .attendee-table th,
+  .meeting-user-page .attendee-table td {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .meeting-user-page .btn-clear,
+  .meeting-user-page .btn-send-alert,
+  .meeting-user-page .btn-add {
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+
+  .meeting-user-page .page-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    min-width: 32px;
+  }
+}
+
+/* ===========================
+   COLUMN FILTER IN HEADER
+   =========================== */
+.meeting-user-page .header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+}
+
+.meeting-user-page .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meeting-user-page .column-filter {
+  position: relative;
+}
+
+.meeting-user-page .filter-toggle {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  cursor: pointer;
+  color: #adb5bd;
+  border-radius: 4px;
+  transition: all 0.2s;
+  font-size: 11px;
+}
+
+.meeting-user-page .filter-toggle:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.meeting-user-page .filter-toggle.active {
+  color: #ef4444;
+  background: #fff5f5;
+}
+
+.meeting-user-page .filter-dropdown {
+  position: absolute;
+  top: 100%;
+  right: -18px;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 200px;
+  margin-top: 6px;
+}
+
+.meeting-user-page .filter-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e9ecef;
+  background: #f8f9fa;
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.meeting-user-page .filter-close {
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  cursor: pointer;
+  color: #adb5bd;
+  font-size: 14px;
+}
+
+.meeting-user-page .filter-close:hover {
+  color: #495057;
+}
+
+.meeting-user-page .filter-dropdown-select,
+.meeting-user-page .filter-dropdown-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-top: 1px solid #e9ecef;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.meeting-user-page .filter-dropdown-select:focus,
+.meeting-user-page .filter-dropdown-input:focus {
+  outline: none;
+  background: #f8f9fa;
+}
+
+.meeting-user-page .filter-dropdown-input::placeholder {
+  color: #adb5bd;
+}
+
+/* Filters Section - Only Search + Buttons */
+.meeting-user-page .filters-section {
+  padding: 16px 20px;
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.meeting-user-page .filters-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.meeting-user-page .filter-dropdown-content {
+  padding: 8px 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.meeting-user-page .filter-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.meeting-user-page .filter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 14px;
+}
+
+.meeting-user-page .filter-option:hover {
+  background: #f8f9fa;
+}
+
+.meeting-user-page .filter-option input[type="radio"] {
+  cursor: pointer;
+  accent-color: #ef4444;
+}
+
+.meeting-user-page .filter-empty {
+  padding: 12px;
+  text-align: center;
+  color: #adb5bd;
+  font-size: 13px;
+}
+
+.meeting-user-page .search-container {
+  position: relative;
+  flex: 1;
+  max-width: 500px;
+}
+
+.meeting-user-page .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #adb5bd;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.meeting-user-page .search-input {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  transition: all 0.2s;
+}
+
+.meeting-user-page .search-input:focus {
+  outline: none;
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+}
+
+.meeting-user-page .filters-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}

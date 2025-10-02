@@ -4,6 +4,7 @@ import { NavLink, useParams } from "react-router-dom";
 import axios from "axios";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "../styles/attendees.css"; // SAME look as Attendees tab
+import apiClient from "../config/api";
 
 const api = axios.create({
   baseURL: "https://localhost:7025",
@@ -26,15 +27,20 @@ function tryParseDate(d) {
   }
   if (typeof d === "string") {
     let s = d.trim();
-    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?$/.test(s)) s = s.replace(" ", "T");
-    const us = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}) (\d{1,2}):(\d{2}) ?([APap][Mm])$/);
+    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?$/.test(s))
+      s = s.replace(" ", "T");
+    const us = s.match(
+      /^(\d{1,2})\/(\d{1,2})\/(\d{4}) (\d{1,2}):(\d{2}) ?([APap][Mm])$/
+    );
     if (us) {
       let [_, mm, dd, yyyy, hh, min, ampm] = us;
       mm = mm.padStart(2, "0");
       dd = dd.padStart(2, "0");
       let H = Number(hh) % 12;
       if (ampm.toLowerCase() === "pm") H += 12;
-      const dt = new Date(`${yyyy}-${mm}-${dd}T${String(H).padStart(2, "0")}:${min}:00`);
+      const dt = new Date(
+        `${yyyy}-${mm}-${dd}T${String(H).padStart(2, "0")}:${min}:00`
+      );
       return isNaN(dt) ? null : dt;
     }
     const dt = new Date(s);
@@ -80,7 +86,6 @@ const COLS = [
 ];
 
 const VISIBILITY_STORAGE_KEY = "archive_attendees_column_visibility_v1";
-
 
 /* ---------------- Component ---------------- */
 export default function ArchiveAttendee() {
@@ -143,8 +148,10 @@ export default function ArchiveAttendee() {
       setPage(1);
 
       try {
-        const res = await api.get(`/api/ArchiveattendeeReact`, { params: { id: meetingId } });
-        const payload = res?.data?.Data ?? res?.data ?? [];
+        const res = await apiClient.get(
+          `/api/meetingusers/archived/${meetingId}`
+        );
+        const payload = res?.data?.data ?? res?.data ?? [];
         const arr = Array.isArray(payload) ? payload : [];
 
         const norm = arr.map((x) => {
@@ -165,26 +172,36 @@ export default function ArchiveAttendee() {
             phoneNumber: x.PhoneNumber ?? x.phoneNumber ?? "",
             attendeeType: x.AttendeeType ?? x.attendeeType ?? "",
             flightLabel: x.FlightType ?? x.flightType ?? "",
-            flightNumber: x.DepartureFlightNumber ?? x.departureFlightNumber ?? "",
+            flightNumber:
+              x.DepartureFlightNumber ?? x.departureFlightNumber ?? "",
 
             originAirport: x.OriginAirport ?? x.originAirport ?? "",
-            destinationAirport: x.DestinationAirport ?? x.destinationAirport ?? "",
+            destinationAirport:
+              x.DestinationAirport ?? x.destinationAirport ?? "",
 
             createdBy: x.CreatedBy ?? x.createdBy ?? "",
             emailId: x.EmailId ?? x.emailId ?? x.Email ?? x.email ?? "",
             carrierName: x.CarrierName ?? x.carrierName ?? "",
 
             // dates normalized to ISO (same as Attendees.jsx)
-            departureDateTimeIso: toIso(x.DepartureDateTime ?? x.departureDateTime),
+            departureDateTimeIso: toIso(
+              x.DepartureDateTime ?? x.departureDateTime
+            ),
             arrivalDateTimeIso: toIso(x.ArrivalDateTime ?? x.arrivalDateTime),
-            lastSyncDateTimeIso: toIso(x.LastSyncDateTime ?? x.lastSyncDateTime),
+            lastSyncDateTimeIso: toIso(
+              x.LastSyncDateTime ?? x.lastSyncDateTime
+            ),
           };
         });
 
         setRows(norm);
       } catch (e) {
         console.error("ARCHIVE fetch error:", e);
-        setErr(e.response?.data?.message || e.message || "Failed to load archive attendees");
+        setErr(
+          e.response?.data?.message ||
+            e.message ||
+            "Failed to load archive attendees"
+        );
       } finally {
         setLoading(false);
       }
@@ -194,27 +211,31 @@ export default function ArchiveAttendee() {
   /* ---------------- Derived state (same as Attendees) ---------------- */
   const titleText = useMemo(() => {
     if (rows.length === 0) return "All Attendee";
-    const set = new Set(rows.map((r) => (r.meetingName || "").trim().toLowerCase()));
+    const set = new Set(
+      rows.map((r) => (r.meetingName || "").trim().toLowerCase())
+    );
     if (set.size === 1) return rows[0].meetingName || "All Attendee";
     return "All Attendee";
   }, [rows]);
-
-
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return rows.filter((r) => {
       if (flightStatus) {
         if (flightStatus === "Delayed") {
-          if (!String(r.flightStatus || "").toLowerCase().includes("delayed")) return false;
+          if (
+            !String(r.flightStatus || "")
+              .toLowerCase()
+              .includes("delayed")
+          )
+            return false;
         } else if ((r.flightStatus || "") !== flightStatus) {
           return false;
         }
       }
       if (!q) return true;
-      const hay = (
-        `${r.fullName} ${r.meetingName} ${r.emailId} ${r.state} ${r.attendeeType} ${r.originAirport} ${r.destinationAirport}`
-      ).toLowerCase();
+      const hay =
+        `${r.fullName} ${r.meetingName} ${r.emailId} ${r.state} ${r.attendeeType} ${r.originAirport} ${r.destinationAirport}`.toLowerCase();
       return hay.includes(q);
     });
   }, [rows, search, flightStatus]);
@@ -227,7 +248,8 @@ export default function ArchiveAttendee() {
 
   const pageNums = useMemo(() => {
     const maxNumbers = 6;
-    if (totalPages <= maxNumbers) return Array.from({ length: totalPages }, (_, i) => i + 1);
+    if (totalPages <= maxNumbers)
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
     const half = Math.floor(maxNumbers / 2);
     let from = Math.max(1, currentPage - half);
     let to = from + maxNumbers - 1;
@@ -285,7 +307,11 @@ export default function ArchiveAttendee() {
             {/* LEFT: Search + Flight Status */}
             <div className="d-flex">
               <div className="form-floating search-input">
-                <img src="/images/icon-search.svg" className="input-icon left-icon" alt="search" />
+                <img
+                  src="/images/icon-search.svg"
+                  className="input-icon left-icon"
+                  alt="search"
+                />
                 <input
                   ref={searchRef}
                   type="search"
@@ -315,9 +341,15 @@ export default function ArchiveAttendee() {
             <thead>
               <tr>
                 <th style={{ width: 36 }}>
-                  <input type="checkbox" checked={allChecked} onChange={toggleAll} />
+                  <input
+                    type="checkbox"
+                    checked={allChecked}
+                    onChange={toggleAll}
+                  />
                 </th>
-                {COLS.map((c) => (colVisible[c.key] ? <th key={c.key}>{c.label}</th> : null))}
+                {COLS.map((c) =>
+                  colVisible[c.key] ? <th key={c.key}>{c.label}</th> : null
+                )}
                 <th style={{ width: 60 }} />
               </tr>
             </thead>
@@ -341,21 +373,27 @@ export default function ArchiveAttendee() {
                     {colVisible.flightLabel && <td>{r.flightLabel}</td>}
                     {colVisible.flightNumber && <td>{r.flightNumber}</td>}
                     {colVisible.departureDateTimeIso && (
-                      <td className="text-nowrap">{fmtLocal(r.departureDateTimeIso)}</td>
+                      <td className="text-nowrap">
+                        {fmtLocal(r.departureDateTimeIso)}
+                      </td>
                     )}
                     {colVisible.arrivalDateTimeIso && (
-                      <td className="text-nowrap">{fmtLocal(r.arrivalDateTimeIso)}</td>
+                      <td className="text-nowrap">
+                        {fmtLocal(r.arrivalDateTimeIso)}
+                      </td>
                     )}
                     {colVisible.originAirport && <td>{r.originAirport}</td>}
-                    {colVisible.destinationAirport && <td>{r.destinationAirport}</td>}
+                    {colVisible.destinationAirport && (
+                      <td>{r.destinationAirport}</td>
+                    )}
                     {colVisible.createdBy && <td>{r.createdBy}</td>}
                     {colVisible.lastSyncDateTimeIso && (
-                      <td className="text-nowrap">{fmtLocal(r.lastSyncDateTimeIso)}</td>
+                      <td className="text-nowrap">
+                        {fmtLocal(r.lastSyncDateTimeIso)}
+                      </td>
                     )}
                     {colVisible.emailId && <td>{r.emailId}</td>}
                     {colVisible.carrierName && <td>{r.carrierName}</td>}
-
-                    
                   </tr>
                 ))}
 
@@ -396,8 +434,13 @@ export default function ArchiveAttendee() {
             </div>
 
             <ul className="pagination dt-pagination">
-              <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                <button className="page-link" onClick={() => setPage((p) => Math.max(1, p - 1))}>
+              <li
+                className={`page-item ${currentPage === 1 ? "disabled" : ""}`}
+              >
+                <button
+                  className="page-link"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
                   Previous
                 </button>
               </li>
@@ -405,18 +448,29 @@ export default function ArchiveAttendee() {
               {/* leading … */}
               {pageNums[0] > 1 && (
                 <>
-                  <li className={`page-item ${currentPage === 1 ? "active" : ""}`}>
-                    <button className="page-link" onClick={() => setPage(1)}>1</button>
+                  <li
+                    className={`page-item ${currentPage === 1 ? "active" : ""}`}
+                  >
+                    <button className="page-link" onClick={() => setPage(1)}>
+                      1
+                    </button>
                   </li>
                   {pageNums[0] > 2 && (
-                    <li className="page-item disabled"><span className="page-link">…</span></li>
+                    <li className="page-item disabled">
+                      <span className="page-link">…</span>
+                    </li>
                   )}
                 </>
               )}
 
               {pageNums.map((n) => (
-                <li key={n} className={`page-item ${n === currentPage ? "active" : ""}`}>
-                  <button className="page-link" onClick={() => setPage(n)}>{n}</button>
+                <li
+                  key={n}
+                  className={`page-item ${n === currentPage ? "active" : ""}`}
+                >
+                  <button className="page-link" onClick={() => setPage(n)}>
+                    {n}
+                  </button>
                 </li>
               ))}
 
@@ -424,18 +478,34 @@ export default function ArchiveAttendee() {
               {pageNums[pageNums.length - 1] < totalPages && (
                 <>
                   {pageNums[pageNums.length - 1] < totalPages - 1 && (
-                    <li className="page-item disabled"><span className="page-link">…</span></li>
+                    <li className="page-item disabled">
+                      <span className="page-link">…</span>
+                    </li>
                   )}
-                  <li className={`page-item ${currentPage === totalPages ? "active" : ""}`}>
-                    <button className="page-link" onClick={() => setPage(totalPages)}>
+                  <li
+                    className={`page-item ${
+                      currentPage === totalPages ? "active" : ""
+                    }`}
+                  >
+                    <button
+                      className="page-link"
+                      onClick={() => setPage(totalPages)}
+                    >
                       {totalPages}
                     </button>
                   </li>
                 </>
               )}
 
-              <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                <button className="page-link" onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>
+              <li
+                className={`page-item ${
+                  currentPage === totalPages ? "disabled" : ""
+                }`}
+              >
+                <button
+                  className="page-link"
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                >
                   Next
                 </button>
               </li>
